@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whalers Workout Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #CC0000;
+    --navy: #0A0A0A;
+    --cream: #FFFFFF;
+    --tan: #FF4444;
+    --gray: #777777;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #FFFFFF;
+    color: #111111;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  header {
+    background: #111111;
+    border-bottom: 4px solid var(--red);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '⚾';
+    position: absolute;
+    right: -1rem;
+    top: -1rem;
+    font-size: 10rem;
+    opacity: 0.08;
+    transform: rotate(-20deg);
+  }
+
+  .header-tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.5rem;
+  }
+
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    line-height: 0.95;
+    color: #fff;
+  }
+
+  header h1 span { color: var(--red); }
+
+  .header-sub {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+  }
+
+  .schedule-bar {
+    background: var(--red);
+    padding: 0.9rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .schedule-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .day-pills { display: flex; gap: 0.5rem; }
+
+  .day-pill {
+    background: #000;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+  }
+
+  main {
+    padding: 2rem 1.5rem 4rem;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .day-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .day-btn {
+    background: transparent;
+    border: 1.5px solid #ccc;
+    color: #666;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    padding: 0.9rem 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .day-btn:hover { border-color: var(--red); color: #111; }
+  .day-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+  .day-btn .day-num {
+    display: block;
+    font-size: 0.6rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 0.15rem;
+  }
+
+  .block {
+    margin-bottom: 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #222;
+    background: #111;
+    animation: fadeUp 0.3s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .block:nth-child(2) { animation-delay: 0.05s; }
+  .block:nth-child(3) { animation-delay: 0.1s; }
+  .block:nth-child(4) { animation-delay: 0.15s; }
+  .block:nth-child(5) { animation-delay: 0.2s; }
+
+  .block-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .block-1 .block-header { background: rgba(204,0,0,0.25); }
+  .block-2 .block-header { background: rgba(255,255,255,0.06); }
+  .block-3 .block-header { background: rgba(204,0,0,0.15); }
+  .block-4 .block-header { background: rgba(255,255,255,0.04); }
+  .block-5 .block-header { background: rgba(204,0,0,0.2); }
+
+  .block-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .block-title-wrap { flex: 1; }
+
+  .block-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .block-meta {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    margin-top: 0.15rem;
+  }
+
+  .block-toggle { font-size: 0.9rem; color: #666; transition: transform 0.2s; }
+  .block.open .block-toggle { transform: rotate(180deg); }
+
+  .block-body {
+    background: #111;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .block.open .block-body { max-height: 1400px; }
+
+  .exercise-list {
+    list-style: none;
+    padding: 1rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .exercise-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+  }
+
+  .block-1 .exercise-item { border-left-color: var(--red); }
+  .block-2 .exercise-item { border-left-color: #ffffff; }
+  .block-3 .exercise-item { border-left-color: var(--red); }
+  .block-4 .exercise-item { border-left-color: #ffffff; }
+  .block-5 .exercise-item { border-left-color: var(--red); }
+
+  .ex-main { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+
+  .ex-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.4;
+  }
+
+  .ex-detail {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--red);
+    letter-spacing: 0.03em;
+  }
+
+  .yt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(245,240,232,0.55);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    transition: all 0.18s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .yt-btn:hover {
+    background: #FF0000;
+    border-color: #FF0000;
+    color: #fff;
+  }
+
+  .yt-btn svg {
+    width: 11px;
+    height: 11px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .note-box {
+    background: rgba(200,16,46,0.05);
+    border: 1px solid rgba(200,16,46,0.25);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    color: #444;
+    line-height: 1.6;
+  }
+
+  .note-box strong { color: var(--red); font-weight: 600; }
+
+  .total-time {
+    text-align: center;
+    padding: 1.5rem 0 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: #999;
+  }
+
+  .total-time span { color: var(--red); font-size: 1.4rem; }
+
+  .week-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .week-btn {
+    background: transparent;
+    border: 1.5px solid #ccc;
+    color: #666;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    padding: 0.75rem 0.4rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .week-btn:hover { border-color: var(--red); color: #111; }
+  .week-btn.active { background: #111; border-color: #111; color: #fff; }
+
+  .week-btn .day-num {
+    display: block;
+    font-size: 0.55rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 0.15rem;
+  }
+
+  @media (max-width: 420px) {
+    .day-btn { font-size: 1.05rem; padding: 0.75rem 0.3rem; }
+    .week-btn { font-size: 0.9rem; padding: 0.6rem 0.2rem; }
+    .yt-btn .yt-label { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Post-Practice Training</div>
+  <h1>WHALERS<br><span>WORKOUT</span></h1>
+  <p class="header-sub">8th Grade · After Practice · ~45 min<br>3 days per week — around games and practice</p>
+</header>
+
+<div class="schedule-bar">
+  <span class="schedule-label">Schedule</span>
+  <div class="day-pills">
+    <span class="day-pill">Mon</span>
+    <span class="day-pill">Wed</span>
+    <span class="day-pill">Fri</span>
+  </div>
+  <span class="schedule-label" style="margin-left:0.5rem">· Adjust around game days</span>
+</div>
+
+<main>
+  <!-- Week selector -->
+  <div style="margin-bottom:1.25rem;">
+    <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#999;margin-bottom:0.6rem;">Select Week</div>
+    <div class="week-selector" id="week-selector">
+      <button class="week-btn active" onclick="setWeek(0,this)"><span class="day-num">Week 1</span>Base</button>
+      <button class="week-btn" onclick="setWeek(1,this)"><span class="day-num">Week 2</span>Build</button>
+      <button class="week-btn" onclick="setWeek(2,this)"><span class="day-num">Week 3</span>Push</button>
+      <button class="week-btn" onclick="setWeek(3,this)"><span class="day-num">Week 4</span>Peak</button>
+    </div>
+  </div>
+
+  <!-- Day selector -->
+  <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#999;margin-bottom:0.6rem;">Select Day</div>
+  <div class="day-selector">
+    <button class="day-btn active" onclick="setDay(0, this)"><span class="day-num">Day 1</span>Full</button>
+    <button class="day-btn" onclick="setDay(1, this)"><span class="day-num">Day 2</span>Full</button>
+    <button class="day-btn" onclick="setDay(2, this)"><span class="day-num">Day 3</span>Full</button>
+  </div>
+
+  <div id="plan-container"></div>
+
+  <div class="note-box">
+    <strong>Coach's note:</strong> If you're really sore or had a tough practice, drop Block 3 entirely. Just do mobility, bodyweight, and arm care. Staying healthy all season matters more than any single workout. The arm care block is never optional.
+  </div>
+
+  <div class="total-time">Total time: <span>~45 min</span></div>
+</main>
+
+<script>
+const YT_ICON = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.75 15.5v-7l6.25 3.5-6.25 3.5z"/></svg>`;
+
+function yt(query) {
+  const url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query);
+  return `<a class="yt-btn" href="${url}" target="_blank" rel="noopener">${YT_ICON}<span class="yt-label">How To</span></a>`;
+}
+
+// Bodyweight circuit progressions per week
+const bodyweightByWeek = [
+  // Week 1 — Base
+  [
+    { name: "Push-ups",                   detail: "2 × 8",           yt: "how to do push ups proper form" },
+    { name: "Bodyweight Squats",          detail: "2 × 10",          yt: "how to do bodyweight squat form" },
+    { name: "Reverse Lunges",             detail: "2 × 6 each side", yt: "how to do reverse lunge form" },
+    { name: "Plank Hold",                 detail: "2 × 20 sec",      yt: "how to do plank hold core" },
+    { name: "Dead Bug",                   detail: "2 × 6 each side", yt: "dead bug exercise how to" },
+    { name: "Inverted Row (use a table)", detail: "2 × 6",           yt: "inverted row using table bodyweight" },
+  ],
+  // Week 2 — Build
+  [
+    { name: "Push-ups",                   detail: "3 × 10",          yt: "how to do push ups proper form" },
+    { name: "Bodyweight Squats",          detail: "3 × 12",          yt: "how to do bodyweight squat form" },
+    { name: "Reverse Lunges",             detail: "3 × 8 each side", yt: "how to do reverse lunge form" },
+    { name: "Plank Hold",                 detail: "3 × 25 sec",      yt: "how to do plank hold core" },
+    { name: "Dead Bug",                   detail: "2 × 8 each side", yt: "dead bug exercise how to" },
+    { name: "Inverted Row (use a table)", detail: "2 × 8",           yt: "inverted row using table bodyweight" },
+  ],
+  // Week 3 — Push
+  [
+    { name: "Push-ups",                   detail: "3 × 12",          yt: "how to do push ups proper form" },
+    { name: "Bodyweight Squats",          detail: "3 × 15",          yt: "how to do bodyweight squat form" },
+    { name: "Reverse Lunges",             detail: "3 × 10 each side",yt: "how to do reverse lunge form" },
+    { name: "Plank Hold",                 detail: "3 × 30 sec",      yt: "how to do plank hold core" },
+    { name: "Dead Bug",                   detail: "3 × 8 each side", yt: "dead bug exercise how to" },
+    { name: "Inverted Row (use a table)", detail: "3 × 10",          yt: "inverted row using table bodyweight" },
+  ],
+  // Week 4 — Peak
+  [
+    { name: "Push-ups",                   detail: "4 × 12",          yt: "how to do push ups proper form" },
+    { name: "Bodyweight Squats",          detail: "4 × 15",          yt: "how to do bodyweight squat form" },
+    { name: "Reverse Lunges",             detail: "4 × 10 each side",yt: "how to do reverse lunge form" },
+    { name: "Plank Hold",                 detail: "3 × 40 sec",      yt: "how to do plank hold core" },
+    { name: "Dead Bug",                   detail: "3 × 10 each side",yt: "dead bug exercise how to" },
+    { name: "Inverted Row (use a table)", detail: "3 × 12",          yt: "inverted row using table bodyweight" },
+  ],
+];
+
+// Static blocks — same every week
+const staticBlocks = [
+  {
+    icon: "🔥",
+    title: "Mobility & Activation",
+    meta: "10 min · Hips and shoulders",
+    exercises: [
+      { name: "Arm circles forward and back",                detail: "10 each direction", yt: "arm circles baseball warm up" },
+      { name: "Scapular wall slides",                        detail: "2 × 10",            yt: "scapular wall slides baseball pitcher shoulder" },
+      { name: "Hip opener walks (high knee + hip rotation)", detail: "10 each side",      yt: "hip opener walk drill athletes" },
+      { name: "World's greatest stretch",                    detail: "5 each side",       yt: "worlds greatest stretch how to" },
+      { name: "Hip 90/90",                                   detail: "60 sec each side",  yt: "hip 90 90 stretch mobility" },
+      { name: "Thoracic rotation seated",                    detail: "10 each side",      yt: "thoracic rotation stretch seated" },
+    ]
+  },
+  {
+    icon: "⚡",
+    title: "Explosive Work",
+    meta: "10 min · Full reset between every rep",
+    exercises: [
+      { name: "Home-to-first from batting stance",                detail: "6 reps · full rest",      yt: "baseball home to first base sprint drill" },
+      { name: "Lateral bounds",                                    detail: "3 × 6 each side",         yt: "lateral bounds explosive training athletes" },
+      { name: "Third base to home run fence — foul line sprint",  detail: "3 reps · full walk-back", yt: "baseball outfield sprint max velocity drill" },
+    ]
+  },
+  {
+    icon: "🏃",
+    title: "Conditioning",
+    meta: "10 min · Game-speed only",
+    exercises: [
+      { name: "First base sprint — 90 ft",                                      detail: "6 rounds · full rest", yt: "baseball first base sprint 90 feet drill" },
+      { name: "Steal second sim — lead off, read, explode, sprint through bag",  detail: "3 rounds · full rest", yt: "steal second base lead off technique drill" },
+    ]
+  },
+  {
+    icon: "🩹",
+    title: "Arm Care + Recovery",
+    meta: "15 min · Never skip this",
+    exercises: [
+      { name: "Sleeper stretch",                     detail: "60 sec each side", yt: "sleeper stretch baseball arm care" },
+      { name: "Cross-body shoulder stretch",         detail: "60 sec each side", yt: "cross body shoulder stretch how to" },
+      { name: "Doorway chest stretch",               detail: "60 sec",           yt: "doorway chest stretch how to" },
+      { name: "Wrist flexion and extension stretch", detail: "30 sec each",      yt: "wrist flexion extension stretch baseball" },
+      { name: "Pigeon pose",                         detail: "90 sec each side", yt: "pigeon pose hip stretch how to" },
+      { name: "Seated hamstring stretch",            detail: "60 sec each side", yt: "seated hamstring stretch how to" },
+      { name: "Child's pose",                        detail: "60 sec",           yt: "childs pose recovery stretch" },
+    ]
+  }
+];
+
+let currentWeek = 0;
+let currentDay = 0;
+
+function setWeek(index, btn) {
+  currentWeek = index;
+  document.querySelectorAll('.week-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPlan();
+}
+
+function setDay(index, btn) {
+  currentDay = index;
+  document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPlan();
+}
+
+function getWeekLabel(w) {
+  return ['Week 1 — Base', 'Week 2 — Build', 'Week 3 — Push', 'Week 4 — Peak'][w];
+}
+
+function buildBlocks(weekIndex) {
+  const bw = {
+    icon: "💪",
+    title: "Bodyweight Circuit",
+    meta: `10 min · ${getWeekLabel(weekIndex)}`,
+    exercises: bodyweightByWeek[weekIndex]
+  };
+  return [bw, ...staticBlocks];
+}
+
+function renderPlan() {
+  const container = document.getElementById('plan-container');
+  container.innerHTML = '';
+  const blocks = buildBlocks(currentWeek);
+
+  blocks.forEach((block, i) => {
+    const div = document.createElement('div');
+    div.className = `block block-${i+1} open`;
+
+    div.innerHTML = `
+      <div class="block-header" onclick="toggleBlock(this)">
+        <span class="block-icon">${block.icon}</span>
+        <div class="block-title-wrap">
+          <div class="block-title">${block.title}</div>
+          <div class="block-meta">${block.meta}</div>
+        </div>
+        <span class="block-toggle">▼</span>
+      </div>
+      <div class="block-body">
+        <ul class="exercise-list">
+          ${block.exercises.map(ex => `
+            <li class="exercise-item">
+              <div class="ex-main">
+                <span class="ex-name">${ex.name}</span>
+                <span class="ex-detail">${ex.detail}</span>
+              </div>
+              ${yt(ex.yt)}
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    `;
+
+    container.appendChild(div);
+  });
+}
+
+function toggleBlock(header) {
+  header.parentElement.classList.toggle('open');
+}
+
+renderPlan();
+</script>
+</body>
+</html>
